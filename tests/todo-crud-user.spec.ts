@@ -26,8 +26,14 @@ async function addTodo(
     completed,
     startDate
   );
-  // Confirm todo appears in the list (after redirect to home or refresh)
+  // After creation, go to the home (todo list) page and check for the todo
   await page.waitForTimeout(1000);
+  await page.goto(baseURL + "/");
+  const homeHeader = page.locator('h2.mb-4', { hasText: 'Todo List' });
+  await homeHeader.waitFor({ state: 'visible', timeout: 5000 });
+  // Filter by uniqueTitle before checking for visibility
+  const filterInput = page.locator('input.form-control[placeholder="Filter by Title"]');
+  await filterInput.fill(uniqueTitle);
   await expect(page.getByText(uniqueTitle)).toBeVisible();
   return uniqueTitle;
 }
@@ -79,8 +85,6 @@ for (const user of usersData) {
         await deleteTodoPage.deleteTodo(uniqueTitles[orig]);
       }
 
-      // Optionally logout at end
-      await homePage.logout();
     });
   });
 }

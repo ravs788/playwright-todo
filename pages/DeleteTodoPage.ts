@@ -38,6 +38,10 @@ export class DeleteTodoPage {
    * Deletes the todo with the given title using robust selectors and wait logic.
    */
   async deleteTodo(title: string) {
+    // Filter by the todo title before locating the row
+    const filterInput = this.page.locator('input.form-control[placeholder="Filter by Title"]');
+    await filterInput.fill(title || "");
+    // Wait for the table to update (row appears)
     const row = this.tableRowWithTitle(title);
     await row.waitFor({ state: 'visible', timeout: 7000 });
     const deleteLink = this.deleteLinkInRow(row);

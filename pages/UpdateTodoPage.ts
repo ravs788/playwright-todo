@@ -67,6 +67,10 @@ export class UpdateTodoPage {
   async editTodoFromModel(req: import('../models/UpdateTodoRequest').UpdateTodoRequest & { _uiOldTitle?: string }) {
     // Use _uiOldTitle for UI lookup; fallback to req.title.
     const originalTitle = req._uiOldTitle || req.title;
+    // Filter by the todo title before locating the row
+    const filterInput = this.page.locator('input.form-control[placeholder="Filter by Title"]');
+    await filterInput.fill(originalTitle || "");
+    // Wait for the table to update (row appears)
     const row = this.page.locator('table.table-striped tbody tr').filter({
       has: this.page.locator('td').first().filter({ hasText: originalTitle }),
     });
@@ -101,6 +105,9 @@ export class UpdateTodoPage {
 
     // Wait for the updated title to appear on home/list
     if (req.title) {
+      // Filter by the updated title before checking visibility
+      const filterInput = this.page.locator('input.form-control[placeholder="Filter by Title"]');
+      await filterInput.fill(req.title);
       await this.page.getByText(req.title).waitFor({ state: 'visible', timeout: 4000 });
     }
   }
@@ -109,6 +116,9 @@ export class UpdateTodoPage {
    * Marks the given todo completed and verifies on list view.
    */
   async completeTodo(title: string) {
+    // Filter by the todo title before locating the row
+    const filterInput = this.page.locator('input.form-control[placeholder="Filter by Title"]');
+    await filterInput.fill(title);
     // Find row and click update
     const row = this.page.locator('table.table-striped tbody tr').filter({
       has: this.page.locator('td').first().filter({ hasText: title }),
@@ -130,6 +140,9 @@ export class UpdateTodoPage {
     // Submit (update/save)
     await this.updateButton.waitFor({ state: 'visible', timeout: 2000 });
     await this.updateButton.click();
+
+    // Filter by the todo title again after update
+    await filterInput.fill(title);
 
     // Wait for the todo to appear with 'Yes' in Completed column (2nd cell)
     const updatedRow = this.page.locator('table.table-striped tbody tr').filter({

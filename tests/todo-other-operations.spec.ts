@@ -17,7 +17,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   await loginPage.login(testUser.username, testUser.password);
 });
 
-test.describe('Todo Solution App', () => {
+test.describe('Todo Other Operations', () => {
   test('should allow me to mark todo items as completed', async ({ page, baseURL }) => {
     // Create a new unique todo
     const todoTitle = 'Complete me Test Todo ' + Date.now();
@@ -34,6 +34,7 @@ test.describe('Todo Solution App', () => {
     // Optionally, re-confirm directly
     const homePage = new HomePage(page, baseURL!);
     await homePage.goto();
+    await homePage.setTitleFilter(todoTitle);
     const row = homePage.todoTable.locator('tbody tr').filter({
       has: page.locator('td').first().filter({ hasText: todoTitle }),
     });
@@ -58,6 +59,7 @@ test.describe('Todo Solution App', () => {
     // Verify it's shown in the todo table
     const homePage = new HomePage(page, baseURL!);
     await homePage.goto();
+    await homePage.setTitleFilter(todoTitle);
     const row = homePage.todoTable.locator('tbody tr').filter({
       has: page.locator('td').first().filter({ hasText: todoTitle }),
     });
