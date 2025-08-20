@@ -18,7 +18,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 });
 
 test.describe('Todo Other Operations', () => {
-  test('should allow me to mark todo items as completed', async ({ page, baseURL }) => {
+  test('should allow me to mark todo items as completed @regression', async ({ page, baseURL }) => {
     // Create a new unique todo
     const todoTitle = 'Complete me Test Todo ' + Date.now();
     const createTodoPage = new CreateTodoPage(page, baseURL!);
@@ -43,7 +43,7 @@ test.describe('Todo Other Operations', () => {
     await expect(await completedCell.innerText()).toMatch(/yes/i);
   });
   
-  test('should allow me to create a Regular Activity todo', async ({ page, baseURL }) => {
+  test('should allow me to create a Regular Activity todo @regression', async ({ page, baseURL }) => {
     // Create a Regular Activity todo
     const todoTitle = 'Regular Activity Todo ' + Date.now();
     const createTodoPage = new CreateTodoPage(page, baseURL!);

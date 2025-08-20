@@ -5,7 +5,7 @@ import { AdminPanelPage } from '../pages/AdminPanelPage';
 import { HomePage } from '../pages/HomePage';
 import testData from '../test-data/user-registration-approval.json';
 
-test('should register a new user, approve using admin, and login as the new user', async ({ page, baseURL }) => {
+test('should register a new user, approve using admin, and login as the new user @smoke @regression', async ({ page, baseURL }) => {
   const baseUrl = baseURL!;
   const randomSuffix = Math.floor(Math.random() * 1e6);
   const username = `testuser${randomSuffix}`;
